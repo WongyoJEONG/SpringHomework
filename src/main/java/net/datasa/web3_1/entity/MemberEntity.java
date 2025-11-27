@@ -8,7 +8,7 @@ import lombok.Data;
 
 @Data
 @Entity // DB의 테이블과 매핑되는 클래스
-@Table(name = "member") // person 테이블
+@Table(name = "member") // member 테이블
 public class MemberEntity {
     @Id // primary key
     @Column(name="id", nullable = false, length = 30) // 테이블의 컬럼과 매핑됨, 테이블에 id 컬럼과 연동
