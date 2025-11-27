@@ -88,17 +88,22 @@
             <tr>
                 <th scope="col">#</th>
                 <th scope="col">아이디 (ID)</th>
-                <th scope="col">비밀번호 (Password)</th>
                 <th scope="col">이름 (Name)</th>
                 <th scope="col">전화번호 (Mobile)</th>
+            </tr>
             </thead>
-            <tbody id="memberTableBody">
-            <tr>
-                <td>1</td>
-                <td>testUser</td>
-                <td>testPassword</td>
-                <td>홍길동</td>
-                <td>010-1234-5678</td>
+
+            <tbody>
+            <tr th:each="member, stat : ${memberList}">
+                <td th:text="${stat.count}">1</td>
+
+                <td th:text="${member.id}">testID</td>
+
+                <td th:text="${member.password}">Password</td>
+
+                <td th:text="${member.name}">홍길동</td>
+
+                <td th:text="${member.mobile}">01012345678</td>
             </tr>
             </tbody>
         </table>
