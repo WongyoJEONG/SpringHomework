@@ -13,18 +13,18 @@ public class MainController {
     }
 
     // 회원가입
-    @GetMapping("join")
+    @GetMapping("/join")
     public String join() {
         return "join"; }
 
     // 로그인
-    @GetMapping("login")
+    @GetMapping("/login")
     public String login() {
         return "login";
     }
 
     // 회원목록
-    @GetMapping("list")
+    @GetMapping("/list")
     public String list() {
         return "list";
     }
