@@ -8,7 +8,6 @@ import lombok.extern.slf4j.Slf4j;
 import net.datasa.web3_1.dto.MemberDTO;
 import net.datasa.web3_1.service.MemberService;
 import org.springframework.stereotype.Controller;
-import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
