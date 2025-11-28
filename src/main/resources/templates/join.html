@@ -98,8 +98,18 @@
     <div class="collapse navbar-collapse" id="navbarNav">
         <ul class="navbar-nav">
             <li class="nav-item"><a class="nav-link" href="main">홈</a></li>
-            <li class="nav-item"><a class="nav-link" href="./">회원가입</a></li>
-            <li class="nav-item"><a class="nav-link" href="login">로그인</a></li>
+
+            <li class="nav-item" th:unless="${session.loginId != null}">
+                <a class="nav-link" href="join">회원가입</a>
+            </li>
+            <li class="nav-item" th:unless="${session.loginId != null}">
+                <a class="nav-link" href="login">로그인</a>
+            </li>
+
+            <li class="nav-item" th:if="${session.loginId != null}">
+                <a class="nav-link" href="logout">로그아웃</a>
+            </li>
+
             <li class="nav-item"><a class="nav-link" href="list">회원목록</a></li>
         </ul>
     </div>
@@ -120,7 +130,7 @@
             <label for="userPassword" class="form-label">비밀번호</label>
             <span class="redstar">* 필수</span>
             <div class="mb-3">
-                <input type="password" id="userPassword" name="password" class="box form-control" placeholder="비밀번호를 입력하세요">
+                <input type="password" id="userPassword" name="userPassword" class="box form-control" placeholder="비밀번호를 입력하세요">
             </div>
 
             <label for="userPasswordCheck" class="form-label">비밀번호 확인</label>
@@ -132,13 +142,13 @@
             <label for="userName" class="form-label">이름</label>
             <span class="redstar">* 필수</span>
             <div class="mb-3">
-                <input type="text" id="userName" class="box form-control" placeholder="이름을 입력하세요">
+                <input type="text" id="userName" name="userName" class="box form-control" placeholder="이름을 입력하세요">
             </div>
 
             <label for="mobile" class="form-label">휴대폰번호</label>
             <span class="redstar">* 필수</span>
             <div class="mb-3">
-                <input type="text" id="mobile" class="box form-control" placeholder="휴대폰 번호를 입력하세요">
+                <input type="text" id="mobile" name="mobile" class="box form-control" placeholder="휴대폰 번호를 입력하세요">
             </div>
 
             <button type="submit">가입하기</button>

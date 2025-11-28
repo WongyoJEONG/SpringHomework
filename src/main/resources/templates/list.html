@@ -71,9 +71,19 @@
         <div class="collapse navbar-collapse" id="navbarNav">
             <ul class="navbar-nav">
                 <li class="nav-item"><a class="nav-link" href="main">홈</a></li>
-                <li class="nav-item"><a class="nav-link" href="join">회원가입</a></li>
-                <li class="nav-item"><a class="nav-link" href="login">로그인</a></li>
-                <li class="nav-item"><a class="nav-link" href="./">회원목록</a></li>
+
+                <li class="nav-item" th:unless="${session.loginId != null}">
+                    <a class="nav-link" href="join">회원가입</a>
+                </li>
+                <li class="nav-item" th:unless="${session.loginId != null}">
+                    <a class="nav-link" href="login">로그인</a>
+                </li>
+
+                <li class="nav-item" th:if="${session.loginId != null}">
+                    <a class="nav-link" href="logout">로그아웃</a>
+                </li>
+
+                <li class="nav-item"><a class="nav-link" href="list">회원목록</a></li>
             </ul>
         </div>
     </div>
@@ -88,6 +98,7 @@
             <tr>
                 <th scope="col">#</th>
                 <th scope="col">아이디 (ID)</th>
+                <th scope="col">비밀번호 (Password)</th>
                 <th scope="col">이름 (Name)</th>
                 <th scope="col">전화번호 (Mobile)</th>
             </tr>
@@ -97,13 +108,13 @@
             <tr th:each="member, stat : ${memberList}">
                 <td th:text="${stat.count}">1</td>
 
-                <td th:text="${member.id}">testID</td>
+                <td th:text="${member.id}"></td>
 
-                <td th:text="${member.password}">Password</td>
+                <td th:text="${member.password}"></td>
 
-                <td th:text="${member.name}">홍길동</td>
+                <td th:text="${member.name}"></td>
 
-                <td th:text="${member.mobile}">01012345678</td>
+                <td th:text="${member.mobile}"></td>
             </tr>
             </tbody>
         </table>
